@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Expense Analyzer</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#ff9a9e">
+
+  <!-- Mobile support -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<h1>Smart Expense Analyzer 💸</h1>
+<p style="text-align:center;">Track. Analyze. Save smarter.</p>
+
+<!-- Theme -->
+<h2>Choose Theme 🎨</h2>
+<select id="theme" onchange="changeTheme()">
+  <option value="default">Default</option>
+  <option value="pink">Pink Pastel</option>
+  <option value="mint">Mint Green</option>
+  <option value="lavender">Lavender</option>
+  <option value="dark">Dark Mode 🌙</option>
+</select>
+
+<!-- Add Item -->
+<h2>Add Item</h2>
+
+<input id="item" placeholder="Item name">
+<input id="price" type="number" placeholder="Price">
+<input id="category" placeholder="Enter category">
+
+<select id="type">
+  <option>Need</option>
+  <option>Want</option>
+</select>
+
+<button onclick="addItem()">Add</button>
+<button onclick="clearAll()">Clear All</button>
+
+<!-- Items -->
+<h2>Items</h2>
+<ul id="list"></ul>
+
+<!-- Category Budget -->
+<h2>Set Category Budget</h2>
+
+<input id="budgetCategory" placeholder="Category name">
+<input id="budgetAmount" type="number" placeholder="Budget amount">
+
+<button onclick="setCategoryBudget()">Set</button>
+
+<!-- Breakdown -->
+<h2>Category Breakdown</h2>
+<div id="breakdown"></div>
+
+<!-- Summary -->
+<h2>Summary</h2>
+<div id="summary"></div>
+
+<!-- Insights -->
+<h2>Insights</h2>
+<div id="insights"></div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+<!-- Service Worker Registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("Service Worker Registered"))
+      .catch(err => console.log("SW failed:", err));
+  });
+}
+</script>
+
+</body>
+</html>
